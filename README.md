@@ -1,16 +1,20 @@
-# ForgeHand
+# Forgehand
 
-**A framework-agnostic execution environment for governed software engineering agents.**
+**Research overview · Private implementation**
 
-## Overview
+How can a reviewer tell whether a coding agent actually finished its task? Forgehand records what the worker changed and what it ran. A separate component, Loop Governor, decides whether the evidence meets the task requirements.
 
-ForgeHand explores a fundamental problem in agentic software engineering: how do we delegate meaningful engineering work to AI systems while maintaining control, accountability, and confidence in the resulting work?
+## A decision you can check
 
-As AI models become more capable, the challenge increasingly extends beyond generating code. It involves managing execution environments, assembling relevant context, enforcing boundaries, verifying outcomes, and recovering from failures.
+Suppose a worker exits successfully and two tests pass. The same run stops before the worker records completion. What should the reviewer see?
 
-ForgeHand addresses these challenges through a modular, model-agnostic engineering execution environment. Its architecture separates execution from authorization, allowing independently developed capabilities to operate within defined engineering and governance contracts.
+| Evidence | Decision |
+| --- | --- |
+| Two checks passed | Keep the test results. |
+| The run stopped without a finish record | Keep the stopped status. |
+| A release is requested | Withhold acceptance. A successful command cannot override a stopped run. |
 
-> **ForgeHand executes capabilities. The Governor authorizes their actions and completion claims.**
+This example comes from a [controlled coding exercise](https://aretedriver.github.io/arete-portfolio/#arete-mind-case-study). It illustrates the decision rule. This repository contains documentation only. There is no public executable or independent production qualification.
 
 ## Design principles
 
@@ -27,7 +31,7 @@ ForgeHand addresses these challenges through a modular, model-agnostic engineeri
 
 ```mermaid
 flowchart TD
-    H[Human / External Orchestrator] --> F[ForgeHand: Engineering Execution Layer]
+    H[Human / External Orchestrator] --> F[Forgehand: Engineering Execution Layer]
     F --> W[Workspace Management]
     F --> C[Context Assembly]
     F --> E[Execution Management]
@@ -40,7 +44,7 @@ flowchart TD
     G --> H
 ```
 
-ForgeHand is responsible for coordinating engineering execution. Governance is delegated to a separate control layer responsible for scope, authority, evidence requirements, budgets, escalation, and completion decisions.
+Forgehand is responsible for coordinating engineering execution. Governance is delegated to a separate control layer responsible for scope, authority, evidence requirements, budgets, escalation, and completion decisions.
 
 This separation is intentional. The component performing work should not have unrestricted authority to determine whether that work is acceptable.
 
@@ -59,7 +63,7 @@ This separation is intentional. The component performing work should not have un
 
 ## Engineering approach
 
-ForgeHand does not assume every engineering task requires an AI model.
+Forgehand does not assume every engineering task requires an AI model.
 
 A conventional test runner, static analyzer, deterministic script, local model, or hosted reasoning model may each be appropriate depending on the problem.
 
@@ -69,7 +73,7 @@ The underlying hypothesis is that more reliable engineering agents may emerge as
 
 ## Relationship to ambient intelligence and edge AI
 
-ForgeHand also represents one component of a broader investigation into distributed intelligent computing environments.
+Forgehand also represents one component of a broader investigation into distributed intelligent computing environments.
 
 Within such an environment, reasoning, memory, orchestration, governance, and execution need not reside within the same process or physical machine.
 
@@ -81,19 +85,19 @@ These remain areas of active exploration rather than claims of completed functio
 
 ## Relationship to Animus
 
-ForgeHand is designed as an independently usable execution environment and does not require Animus.
+Forgehand is designed as an independently usable execution environment and does not require Animus.
 
 However, the projects share complementary architectural interests.
 
 - **[Animus](https://github.com/Arete-Consortium/animus):** Coordination, orchestration, and governance of intelligent systems.
-- **ForgeHand:** Controlled execution of engineering workflows.
+- **Forgehand:** Controlled execution of engineering workflows.
 - **[Memboot](https://github.com/AreteDriver/memboot):** Persistent, locally managed AI memory (archived repository).
 
 Together, these projects explore how independently developed capabilities might cooperate within modular intelligent computing environments.
 
 ## Current development status
 
-ForgeHand is under active development. The current implementation includes:
+The private research implementation includes the following components.
 
 - A working execution kernel.
 - Engineering and debugging profiles.
@@ -107,9 +111,9 @@ ForgeHand is under active development. The current implementation includes:
 
 The initial execution environment does not require a language model to demonstrate its core harness mechanics.
 
-Additional engineering profiles, distributed execution capabilities, and expanded integrations represent ongoing or future development.
+Distributed execution remains an open research question.
 
-ForgeHand's execution boundaries provide operational containment and policy enforcement. They should not be interpreted as a hardened security sandbox.
+Forgehand's execution boundaries provide operational containment and policy enforcement. They should not be interpreted as a hardened security sandbox.
 
 ## Open questions
 
@@ -123,7 +127,7 @@ ForgeHand's execution boundaries provide operational containment and policy enfo
 
 I'm interested in connecting with people working in agent infrastructure, engineering automation, distributed systems, edge AI, and AI governance.
 
-ForgeHand is part of an ongoing investigation into how these disciplines might converge into more reliable and adaptable intelligent systems.
+Forgehand is part of an ongoing investigation into how these disciplines might converge into more reliable and adaptable intelligent systems.
 
 I welcome technical discussions, architectural feedback, and opportunities to collaborate.
 
@@ -131,4 +135,4 @@ Contact: jamesyng79@gmail.com
 
 ## Repository status
 
-This repository provides a public architectural overview of ForgeHand. The implementation repository is currently private.
+This repository provides a public architectural overview of Forgehand. The implementation repository is currently private.
